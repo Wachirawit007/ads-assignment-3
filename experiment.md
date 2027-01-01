@@ -14,7 +14,7 @@
 - `geo_total_copies` = 127
 - `arith_total_copies` = 840
 - `insertion_best_comps` = 69
-- `insertion_worst_shifts` = 2145
+- `insertion_worst_shifts` = 2415
 - `insert_k_shifts` = 57
 
 ---
