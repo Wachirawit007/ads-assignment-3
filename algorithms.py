@@ -94,17 +94,17 @@ class DynamicArray:
 # ==============================================================================
 
 
-    def sort_records_insertion(records: list[tuple[Any, ...]], key_index: int = 0) -> None:
-        """Sort records using stable in-place insertion sort."""
+def sort_records_insertion(records: list[tuple[Any, ...]], key_index: int = 0) -> None:
+    """Sort records using stable in-place insertion sort."""
 
-        for i in range(1, len(records)):
-            current = records[i]
-            cur_key = current[key_index]
+    for i in range(1, len(records)):
+        current = records[i]
+        cur_key = current[key_index]
 
-            j = i - 1
+        j = i - 1
 
-            while j >= 0 and records[j][key_index] > cur_key:
-                records[j + 1] = records[j]
-                j -= 1
+        while j >= 0 and records[j][key_index] > cur_key:
+            records[j + 1] = records[j]
+            j -= 1
 
-            records[j + 1] = current
+        records[j + 1] = current
