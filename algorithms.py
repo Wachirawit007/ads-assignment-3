@@ -94,24 +94,17 @@ class DynamicArray:
 # ==============================================================================
 
 
-def sort_records_insertion(records: list[tuple[Any, ...]], key_index: int = 0) -> None:
-    """Sort `records` IN-PLACE in nondecreasing order of `record[key_index]`
-    using STABLE Insertion Sort.
+    def sort_records_insertion(records: list[tuple[Any, ...]], key_index: int = 0) -> None:
+        """Sort records using stable in-place insertion sort."""
 
-    Requirements:
-      - Mutate `records` in-place (return None).
-      - Must be STABLE: if two records have equal `record[key_index]`, their
-        original relative order MUST be preserved!
-        (Hint: shift while `records[j - 1][key_index] > cur_key`, NOT `>=`.)
-      - Do NOT use Python's built-in `.sort()` or `sorted()`.
-      - Must run in O(n) time on already-sorted or nearly-sorted inputs.
+        for i in range(1, len(records)):
+            current = records[i]
+            cur_key = current[key_index]
 
-    Examples:
-      data = [(85, "Ann"), (70, "Bob"), (85, "Cat"), (70, "Dan")]
-      sort_records_insertion(data, key_index=0)
-      # data is now: [(70, "Bob"), (70, "Dan"), (85, "Ann"), (85, "Cat")]
+            j = i - 1
 
-    Target Time Complexity: O(n) best/nearly-sorted | O(n^2) worst | O(1) space
-    """
-    # TODO (Commit 5): Implement stable in-place Insertion Sort
-    pass
+            while j >= 0 and records[j][key_index] > cur_key:
+                records[j + 1] = records[j]
+                j -= 1
+
+            records[j + 1] = current
